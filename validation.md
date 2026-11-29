@@ -34,3 +34,7 @@ Scores reflect design judgment. The five second recall study and audience attrib
 Chromium rendered the catalog at 1440, 1280, 390, and 320 px. Inspection covered light and dark fields, image and font loading, the skip link, and the final still for reduced motion. The dashboard was rendered from a synthetic run with two loss points. Its asset URLs share the existing private local route.
 
 Removing the name and slogan left the split portrait, ruled plate, and alignment point recognizable across the light and dark pieces. The name swap showed that the typography and dark field alone could suit other research labs. The stepped portrait and register point carry the strongest identity. A reduced contact sheet retained the large split between samples and face while losing individual cells.
+
+## Repository READMEs
+
+Use the same horizontal plate, centered heading, and repository navigation on every README. The workdir uses the marble portrait, Research uses sampled lines, Training uses the Versus motif, Branding uses the symbol, and Models shows the three family motifs. The scope and summary remain available as HTML text at any image size. The footer uses a shared rule and mark. Run the brand build to regenerate every plate.

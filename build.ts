@@ -108,3 +108,29 @@ await save("logos/horizontal-animated", svg(176, 36, `
   </style>
   <g id="mark"><g transform="translate(0 2) scale(2)">${symbol(ivory, gold)}</g></g>
   <g transform="translate(44 1)">${path(word, ivory)}</g>`));
+
+const versusPlate = path(cells("versus"), ivory);
+const readmePlates = {
+  workdir: `<g transform="translate(590 -113) scale(.61)">${marbleArt}</g>`,
+  research: `<g transform="translate(545 44)" opacity=".8">${Array.from({ length: 7 }, (_, row) =>
+    `<path d="M${row * 16} ${row * 19}h${296 - row * 11}" stroke="${row === 3 ? gold : stone}" stroke-width="2" stroke-dasharray="${6 + row * 3} 5"/>`).join("")}</g>`,
+  training: `<g transform="translate(505 19) scale(1.18)">${versusPlate}</g>`,
+  branding: `<g transform="translate(658 12) scale(11.5)">${symbol(ivory, gold)}</g>`,
+  models: `<g transform="translate(529 24) scale(.58)">${versusPlate}</g>
+    <g transform="translate(674 67) scale(.58)">${path(cells("lyra"), marble)}</g>
+    <g transform="translate(570 105) scale(.58)">${path(cells("epos"), stone)}</g>`,
+};
+for (const [scope, artwork] of Object.entries(readmePlates)) {
+  await save(`readme/${scope}`, svg(960, 206, `
+    <path d="M0 0h960v206H0z" fill="${obsidian}"/>
+    <path d="M29 24h902v158H29zM481 24v158" fill="none" stroke="#514c42"/>
+    <g transform="translate(69 72) scale(3.65)">${symbol(ivory, gold)}</g>
+    <g transform="translate(146 72) scale(1.82)">${path(word, ivory)}</g>
+    <clipPath id="plate"><path d="M482 25h448v156H482z"/></clipPath>
+    <g clip-path="url(#plate)">${artwork}</g>
+    <path d="M477 99h8v8h-8z" fill="${gold}"/>`));
+}
+await save("readme/footer", svg(960, 30, `
+  <path d="M0 0h960v30H0z" fill="${obsidian}"/>
+  <path d="M29 15h416m70 0h416" stroke="#514c42"/>
+  <g transform="translate(472 7)">${symbol(ivory, gold)}</g>`));
